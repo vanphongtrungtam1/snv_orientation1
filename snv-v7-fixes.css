@@ -1,0 +1,179 @@
+/*
+ * SNV Orientation v7 — larger text and GitHub Pages cache-safe fixes
+ * This file intentionally uses a new filename so GitHub Pages and browsers
+ * cannot reuse the older cached CSS after index.html has been updated.
+ */
+
+:root {
+  --container: 1640px;
+}
+
+.container {
+  width: min(var(--container), calc(100% - 64px));
+}
+
+.hero-layout {
+  min-height: calc(100vh - 78px);
+  grid-template-columns: 1.05fr .95fr;
+  gap: 68px;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 6vw, 6.5rem);
+}
+
+.hero-logo-pair {
+  width: min(700px, 100%);
+}
+
+.countdown-card,
+.anonymous-actions {
+  width: min(620px, 94%);
+}
+
+/* Four quick links: one row, four distinct colours. */
+.hero-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 30px;
+  overflow: visible;
+}
+
+.quick-button {
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 12px;
+  border: 1px solid rgba(255,255,255,.26);
+  border-radius: 16px;
+  color: #fff;
+  font-size: clamp(.72rem, .82vw, .86rem);
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 12px 25px rgba(0,0,0,.16);
+}
+
+.quick-course { background: #e6002d; }
+.quick-documents { background: #078a53; }
+.quick-schedule { color: #18213a; background: #ffc21a; }
+.quick-folder { background: #7a3fca; }
+.quick-course:hover { background: #c90027; }
+.quick-documents:hover { background: #057546; }
+.quick-schedule:hover { background: #ffb400; }
+.quick-folder:hover { background: #6532ac; }
+
+/* Keep the anonymous Q&A controls stable even when the older CSS is cached. */
+.anonymous-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.anonymous-button {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 17px;
+  color: #fff;
+  background: rgba(255,255,255,.1);
+  box-shadow: 0 14px 30px rgba(0,0,0,.15);
+  backdrop-filter: blur(10px);
+  text-decoration: none;
+  text-align: left;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.anonymous-button:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,.17);
+  box-shadow: 0 18px 36px rgba(0,0,0,.2);
+}
+
+.anonymous-button-icon {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: #073b8c;
+  background: #fff;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.anonymous-response .anonymous-button-icon { color: #008d42; }
+.anonymous-button > span:last-child { min-width: 0; display: flex; flex-direction: column; line-height: 1.28; }
+.anonymous-button strong { font-size: .8rem; }
+
+/* Keep the important attendance rule highlighted if an older stylesheet is served. */
+.attendance-alert {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 25px;
+  padding: 25px 28px;
+  border: 2px solid rgba(216,0,32,.18);
+  border-radius: 24px;
+  color: #6f0011;
+  background: radial-gradient(circle at 92% 15%, rgba(255,181,19,.24), transparent 28%), linear-gradient(135deg, #fff8f9, #fff3df);
+  box-shadow: 0 18px 42px rgba(216,0,32,.12);
+}
+
+.attendance-alert::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 8px; background: #d80020; }
+.attendance-alert-badge { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #d80020; font-size: 1.4rem; font-weight: 900; }
+.attendance-alert-copy > span { color: #d80020; font-size: .7rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.attendance-alert-copy h3 { margin: 5px 0 4px; color: #53101b; font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.35; }
+.attendance-alert-copy h3 strong { color: #d80020; }
+.attendance-alert-copy p { margin: 0; color: #74424a; font-size: .92rem; line-height: 1.65; }
+.attendance-prohibited {
+  display: inline;
+  color: #b0001b;
+  font-weight: 900;
+  text-transform: none;
+  background: linear-gradient(transparent 62%, rgba(255,181,19,.42) 62%);
+}
+.attendance-alert-ratio { display: flex; align-items: baseline; gap: 3px; padding: 10px 15px; border-radius: 16px; color: #fff; background: #d80020; box-shadow: 0 12px 28px rgba(216,0,32,.2); white-space: nowrap; }
+.attendance-alert-ratio strong { font-size: 2rem; line-height: 1; }
+.attendance-alert-ratio span { font-size: .76rem; font-weight: 800; }
+
+@media (max-width: 1220px) {
+  .container { width: min(var(--container), calc(100% - 40px)); }
+  .hero-layout { gap: 42px; }
+  .quick-button { font-size: .7rem; padding-inline: 8px; }
+}
+
+@media (max-width: 860px) {
+  .hero-layout { min-height: auto; grid-template-columns: 1fr; }
+  .hero-actions { max-width: 760px; margin-inline: auto; }
+}
+
+@media (max-width: 620px) {
+  .container { width: min(var(--container), calc(100% - 28px)); }
+  .hero-actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+    scrollbar-width: none;
+  }
+  .hero-actions::-webkit-scrollbar { display: none; }
+  .quick-button { flex: 0 0 132px; min-width: 132px; min-height: 50px; font-size: .68rem; }
+  .anonymous-actions { grid-template-columns: 1fr; }
+  .attendance-alert { grid-template-columns: auto 1fr; gap: 15px; padding: 21px 19px; }
+  .attendance-alert-ratio { grid-column: 1 / -1; justify-self: stretch; justify-content: center; }
+}
+
+@media print {
+  .anonymous-actions { display: none !important; }
+}
